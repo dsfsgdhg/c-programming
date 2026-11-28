@@ -10,3 +10,4 @@ void bubble_sort(int arr[], int n) {
     }
 }
 // Bubble sort функция
+// Сортирует массив по возрастанию
