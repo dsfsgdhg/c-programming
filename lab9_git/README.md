@@ -45,3 +45,29 @@
 10. Отправка веток `main` и `mybranch` на GitHub:
 
 ![](img/3_10.png)
+
+## Оценка 4
+
+### Работа с git diff и git restore
+
+1. Сравнение `git diff` и `git diff --staged` до и после индексации `sort.c`:
+
+![](img/4_1.png)
+
+2. Снятие файла с индекса (`git restore --staged`) и откат изменений (`git restore`):
+
+![](img/4_2.png)
+
+### Слияние веток (git merge)
+
+3. Создание `greeting.txt` и изменение текста в новой ветке `feature/uppercase`:
+
+![](img/4_3.png)
+
+4. Fast-forward слияние `feature/uppercase` в `main` и удаление ветки:
+
+![](img/4_4.png)
+
+5. Слияние ветки `mybranch` в `main` и проверка графа истории:
+
+![](img/4_5.png)
