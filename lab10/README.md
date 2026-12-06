@@ -29,13 +29,15 @@
 ![Сводка и шкалы лимитов](./screen2.png)
 
 ## Сборка и запуск (Linux)
-```make
+
+Через `Makefile`:
+```bash
+make
 ./finance
 ```
-```gcc main.c file_io.c analytics.c limits.c ui.c -o finance
-./finance```
 
-Для очистки скомпилированных файлов:
+Прямая сборка через `gcc`:
 ```bash
-make clean
+gcc main.c file_io.c analytics.c limits.c ui.c -o finance
+./finance
 ```
