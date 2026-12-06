@@ -10,6 +10,20 @@ static void clear_input(void) {
     }
 }
 
+// Печатает слово и добивает пробелами до нужной ширины с учетом кириллицы
+static void print_padded(const char *str, int width) {
+    int len = 0;
+    for (int i = 0; str[i] != '\0'; i++) {
+        if ((str[i] & 0xC0) != 0x80) {
+            len++;
+        }
+    }
+    printf("%s", str);
+    for (int i = len; i < width; i++) {
+        printf(" ");
+    }
+}
+
 // Печатает рамку главного меню
 void print_menu(void) {
     printf("\n+---------------------------------------+\n");
@@ -58,7 +72,9 @@ void show_all(struct spendings data[], int c) {
     printf("\n%-4s %-12s %-18s %10s\n", "№", "Дата", "Категория", "Сумма");
     printf("------------------------------------------------\n");
     for (int i = 0; i < c; i++) {
-        printf("%-4d %-12s %-18s %10.2f\n", i + 1, data[i].date, data[i].category, data[i].cash);
+        printf("%-4d %-12s ", i + 1, data[i].date);
+        print_padded(data[i].category, 18);
+        printf("%10.2f\n", data[i].cash);
     }
 }
 
@@ -69,10 +85,12 @@ void show_summary(struct spendings data[], int c, struct cat_info category[], in
         return;
     }
 
-    printf("\n%-16s %-18s %-22s %s\n", "Категория", "Сумма / Лимит", "Шкала", "Процент");
-    printf("------------------------------------------------------------------\n");
+    printf("\nКатегория         Сумма / Лимит     Шкала                   Процент\n");
+    printf("--------------------------------------------------------------------\n");
 
     for (int i = 0; i < cat_count; i++) {
+        print_padded(category[i].category, 18);
+
         double pct = 0.0;
         if (category[i].limit > 0) {
             pct = (category[i].money / category[i].limit) * 100.0;
@@ -89,15 +107,14 @@ void show_summary(struct spendings data[], int c, struct cat_info category[], in
         }
         scale[20] = '\0';
 
-        printf("%-16s %7.0f / %-7.0f  [%s] %.0f%%\n",
-               category[i].category,
+        printf("%6.0f / %-7.0f  [%s]  %.0f%%\n",
                category[i].money,
                category[i].limit,
                scale,
                pct);
     }
 
-    printf("------------------------------------------------------------------\n");
+    printf("--------------------------------------------------------------------\n");
     printf("Итого потрачено: %.2f руб.\n", total(data, c));
 
     int max_i = max_index(data, c);
